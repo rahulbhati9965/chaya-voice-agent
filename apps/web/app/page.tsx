@@ -12,7 +12,7 @@ export default async function HomePage() {
     isHealthy = health.status === "ok";
     healthText = `API ${health.status} · Database ${health.database} (${health.environment})`;
   } catch {
-    healthText = "Backend API unreachable — start FastAPI on port 8000";
+    healthText = "Backend API unreachable — check FastAPI server";
   }
 
   return (
@@ -22,7 +22,7 @@ export default async function HomePage() {
           Phase 1 Foundation
         </span>
         <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">
-          ApplyMate
+          CHAYA
         </h1>
         <p className="mt-2 text-slate-600">
           Voice-first multilingual AI assistant for managing job applications,

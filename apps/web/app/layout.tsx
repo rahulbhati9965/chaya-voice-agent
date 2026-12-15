@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ApplyMate — Voice-First Job Application Assistant",
+  title: "CHAYA — Voice-First Job Application Assistant",
   description: "Multilingual AI voice agent for managing job applications and follow-up tasks.",
 };
 

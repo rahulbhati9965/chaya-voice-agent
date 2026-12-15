@@ -19,7 +19,7 @@ def db_session(tmp_path: Path) -> Generator[Session, None, None]:
     if test_db_url:
         engine = create_engine(test_db_url, future=True)
     else:
-        db_file = tmp_path / "test_applymate.db"
+        db_file = tmp_path / "test_chaya.db"
         engine = create_engine(
             f"sqlite:///{db_file}",
             connect_args={"check_same_thread": False},

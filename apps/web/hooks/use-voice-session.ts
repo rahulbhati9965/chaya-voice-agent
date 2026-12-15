@@ -118,7 +118,7 @@ function base64ToInt16Array(base64: string): Int16Array {
 }
 
 const CAPTURE_WORKLET_SOURCE = `
-class ApplyMatePcmProcessor extends AudioWorkletProcessor {
+class ChayaPcmProcessor extends AudioWorkletProcessor {
   process(inputs) {
     const input = inputs[0];
     if (input && input[0] && input[0].length > 0) {
@@ -127,7 +127,7 @@ class ApplyMatePcmProcessor extends AudioWorkletProcessor {
     return true;
   }
 }
-registerProcessor('applymate-pcm-processor', ApplyMatePcmProcessor);
+registerProcessor('chaya-pcm-processor', ChayaPcmProcessor);
 `;
 
 export function useVoiceSession(options?: {
@@ -311,7 +311,7 @@ export function useVoiceSession(options?: {
 
       await new Promise<void>((resolve, reject) => {
         const timeout = setTimeout(() => {
-          reject(new Error("Timed out connecting to ApplyMate Gemini Live bridge."));
+          reject(new Error("Timed out connecting to CHAYA Gemini Live bridge."));
         }, 15000);
 
         ws.onerror = () => {
@@ -373,7 +373,7 @@ export function useVoiceSession(options?: {
       }
 
       const sourceNode = captureCtx.createMediaStreamSource(stream);
-      const workletNode = new AudioWorkletNode(captureCtx, "applymate-pcm-processor");
+      const workletNode = new AudioWorkletNode(captureCtx, "chaya-pcm-processor");
       const silentGain = captureCtx.createGain();
       silentGain.gain.value = 0;
 

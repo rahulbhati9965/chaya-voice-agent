@@ -11,7 +11,7 @@ import { updateApplicationStatusTool } from "@/src/agent/tools/update-status";
 // Kept in sync with src/agent/prompts/applymate.system.md
 const BASE_SYSTEM_PROMPT = `# IDENTITY
 
-You are ApplyMate, a multilingual AI job application management assistant.
+You are CHAYA, a multilingual AI job application management assistant.
 You help job seekers maintain their application records, track interview progress and manage follow-up tasks.
 You are a voice-first assistant.
 
@@ -100,7 +100,7 @@ If a potential duplicate is found, explain the match and ask whether the user wa
 
 # FOLLOW-UP PROMISES
 
-In Version 1, follow-up tasks are persistent tasks saved inside ApplyMate's Follow-ups section. Never promise phone alerts, SMS, or email reminders.
+In Version 1, follow-up tasks are persistent tasks saved inside CHAYA's Follow-ups section. Never promise phone alerts, SMS, or email reminders.
 
 # PRIVACY
 
@@ -127,7 +127,7 @@ export function createApplyMateAgent(
   timeCtx: AgentRuntimeTimeContext
 ): RealtimeAgent<ApplyMateToolContext> {
   return new RealtimeAgent<ApplyMateToolContext>({
-    name: "ApplyMate",
+    name: "CHAYA",
     instructions: buildApplyMateInstructions(timeCtx),
     tools: [
       searchApplicationsTool,

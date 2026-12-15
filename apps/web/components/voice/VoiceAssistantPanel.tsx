@@ -31,7 +31,7 @@ export function VoiceAssistantPanel({
     <div className="space-y-6">
       <section className="rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8">
         <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
-          ApplyMate Voice Coordinator
+          CHAYA Voice Coordinator
         </p>
         <h1 className="mt-1 text-2xl font-bold text-slate-900">
           Speak in English, Hindi, or Hinglish
@@ -52,7 +52,7 @@ export function VoiceAssistantPanel({
               ? isMuted
                 ? "Connected · Microphone Muted"
                 : isSpeaking
-                ? "ApplyMate Speaking..."
+                ? "CHAYA Speaking..."
                 : activeTool
                 ? `Running ${activeTool}...`
                 : "Connected · Listening..."
@@ -180,7 +180,7 @@ export function VoiceAssistantPanel({
                 )}
               >
                 <p className="text-xs font-semibold opacity-70">
-                  {entry.role === "user" ? "You" : "ApplyMate"}
+                  {entry.role === "user" ? "You" : "CHAYA"}
                 </p>
                 <p className="mt-1 whitespace-pre-wrap">{entry.text}</p>
               </div>

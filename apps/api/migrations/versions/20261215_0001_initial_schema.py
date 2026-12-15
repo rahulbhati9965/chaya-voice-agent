@@ -1,4 +1,4 @@
-"""Initial ApplyMate database schema.
+"""Initial CHAYA Voice Agent database schema.
 
 Revision ID: 0001_initial
 Revises:
@@ -174,7 +174,7 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
-    """Drop all initial ApplyMate tables."""
+    """Drop all initial CHAYA tables."""
     op.drop_table("idempotency_keys")
     op.drop_index("ix_follow_up_tasks_user_status", table_name="follow_up_tasks")
     op.drop_index("ix_follow_up_tasks_user_due_date", table_name="follow_up_tasks")

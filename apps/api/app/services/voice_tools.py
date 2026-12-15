@@ -17,7 +17,7 @@ from app.services import analytics_service, application_service, follow_up_servi
 
 
 def get_gemini_tool_declarations() -> list[types.Tool]:
-    """Return Gemini Live function declarations for ApplyMate's 6 core tools."""
+    """Return Gemini Live function declarations for CHAYA's 6 core tools."""
     return [
         types.Tool(
             function_declarations=[
@@ -173,7 +173,7 @@ def execute_voice_tool(
     args: dict[str, Any] | None,
     call_id: str | None = None,
 ) -> tuple[dict[str, Any], bool]:
-    """Execute one ApplyMate backend tool safely on behalf of the authenticated user.
+    """Execute one CHAYA backend tool safely on behalf of the authenticated user.
 
     Returns (result_payload, mutated_database).
     """

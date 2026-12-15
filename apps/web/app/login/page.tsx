@@ -32,7 +32,7 @@ export default function LoginPage() {
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6 py-12">
       <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <h1 className="text-2xl font-bold text-slate-900">Sign in to ApplyMate</h1>
+        <h1 className="text-2xl font-bold text-slate-900">Sign in to CHAYA</h1>
         <p className="mt-1 text-sm text-slate-600">
           Manage your job applications through natural voice conversation.
         </p>
@@ -83,7 +83,7 @@ export default function LoginPage() {
         </form>
 
         <p className="mt-6 text-center text-sm text-slate-600">
-          New to ApplyMate?{" "}
+          New to CHAYA?{" "}
           <Link href="/register" className="font-semibold text-slate-900 underline">
             Create an account
           </Link>

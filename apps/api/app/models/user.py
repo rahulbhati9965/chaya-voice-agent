@@ -13,7 +13,7 @@ def utc_now() -> datetime:
 
 
 class User(Base):
-    """Registered ApplyMate user account."""
+    """Registered CHAYA user account."""
 
     __tablename__ = "users"
 

@@ -9,14 +9,14 @@ ROOT_ENV_FILE = Path(__file__).resolve().parents[4] / ".env"
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
 
-    app_name: str = "ApplyMate API"
+    app_name: str = "CHAYA Voice Agent API"
     app_env: str = "development"
     app_secret_key: str = "dev-secret-change-me-32-bytes-minimum-key"
     jwt_secret_key: str = "dev-jwt-secret-change-me-32-bytes-minimum"
     jwt_algorithm: str = "HS256"
     jwt_access_token_expire_minutes: int = 60
 
-    database_url: str = "postgresql+psycopg://applymate:applymate@localhost:5432/applymate"
+    database_url: str = "postgresql+psycopg://chaya:chaya@localhost:5432/chaya_voice_agent"
 
     voice_provider: str = "gemini"
     gemini_api_key: str = ""

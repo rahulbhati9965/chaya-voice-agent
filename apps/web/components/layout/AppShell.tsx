@@ -67,7 +67,7 @@ export function AppShell({
   if (checking && (!token || !user)) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50 text-sm text-slate-600">
-        Verifying your ApplyMate session...
+        Verifying your CHAYA session...
       </div>
     );
   }
@@ -82,7 +82,7 @@ export function AppShell({
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
           <div className="flex items-center gap-6">
             <Link href="/voice" className="text-lg font-bold tracking-tight text-slate-900">
-              ApplyMate
+              CHAYA
             </Link>
             <nav className="flex items-center gap-1">
               {NAV_ITEMS.map(({ href, label, icon: Icon }) => {

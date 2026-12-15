@@ -1,10 +1,10 @@
-# ApplyMate (`chaya-voice-agent`)
+# CHAYA (`chaya-voice-agent`)
 
 ## Overview
-ApplyMate is a real-time, multilingual (English, Hindi, Hinglish) voice-first AI job application management agent. Users speak naturally to log job applications, check statuses, update interview rounds, and create follow-up tasks backed by PostgreSQL.
+CHAYA is a real-time, multilingual (English, Hindi, Hinglish) voice-first AI job application management agent. Users speak naturally to log job applications, check statuses, update interview rounds, and create follow-up tasks backed by PostgreSQL.
 
 ## Problem Statement
-Job seekers—especially freshers and active applicants—apply across LinkedIn, career pages, referrals, and recruiters, making manual spreadsheet trackers tedious to maintain. ApplyMate replaces manual form entry with an action-oriented voice coordinator that extracts structured data, clarifies missing fields, confirms mutations, and persists verified records.
+Job seekers—especially freshers and active applicants—apply across LinkedIn, career pages, referrals, and recruiters, making manual spreadsheet trackers tedious to maintain. CHAYA replaces manual form entry with an action-oriented voice coordinator that extracts structured data, clarifies missing fields, confirms mutations, and persists verified records.
 
 ## Key Features
 - **Speech-to-Speech Voice Agent:** Real-time audio interaction supporting English, Hindi, and Hinglish with natural interruptions (powered by **Gemini Live API** via authenticated FastAPI WebSocket bridge, or OpenAI Realtime API via WebRTC when configured).

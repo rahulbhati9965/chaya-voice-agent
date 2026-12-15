@@ -88,7 +88,7 @@ function DashboardContent({ token }: { token: string }) {
 
           {recentApps.length === 0 ? (
             <p className="mt-4 text-sm text-slate-500">
-              No applications saved yet. Tell ApplyMate about an application in Voice!
+              No applications saved yet. Tell CHAYA about an application in Voice!
             </p>
           ) : (
             <ul className="mt-4 divide-y divide-slate-100">
@@ -117,7 +117,7 @@ function DashboardContent({ token }: { token: string }) {
 
           {pendingFollowUps.length === 0 ? (
             <p className="mt-4 text-sm text-slate-500">
-              No pending follow-ups. Ask ApplyMate to remind you to follow up on an application.
+              No pending follow-ups. Ask CHAYA to remind you to follow up on an application.
             </p>
           ) : (
             <ul className="mt-4 divide-y divide-slate-100">
