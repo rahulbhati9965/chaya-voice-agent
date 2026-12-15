@@ -1,0 +1,11 @@
+from fastapi import APIRouter
+
+from app.api.v1 import applications, auth, dashboard, follow_ups, health, voice
+
+api_router = APIRouter()
+api_router.include_router(health.router)
+api_router.include_router(auth.router)
+api_router.include_router(applications.router)
+api_router.include_router(follow_ups.router)
+api_router.include_router(dashboard.router)
+api_router.include_router(voice.router)
