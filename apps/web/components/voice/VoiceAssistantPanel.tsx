@@ -57,7 +57,7 @@ export function VoiceAssistantPanel({
                 ? `Running ${activeTool}...`
                 : "Connected · Listening..."
               : isConnecting
-              ? "Connecting WebRTC Session..."
+              ? "Connecting Voice Session..."
               : status === "error"
               ? "Session Error"
               : "Ready to Start"}
@@ -86,7 +86,8 @@ export function VoiceAssistantPanel({
 
         {sessionMeta && isConnected && (
           <p className="mb-4 text-xs text-slate-500">
-            Model: {sessionMeta.model} · Date: {sessionMeta.current_date} ({sessionMeta.timezone})
+            Provider: {sessionMeta.provider.toUpperCase()} · Model: {sessionMeta.model} · Date:{" "}
+            {sessionMeta.current_date} ({sessionMeta.timezone})
           </p>
         )}
 

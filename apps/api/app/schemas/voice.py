@@ -2,9 +2,11 @@ from pydantic import BaseModel
 
 
 class VoiceSessionResponse(BaseModel):
-    """Short-lived OpenAI Realtime session credential and server time context."""
+    """Voice session initialization response (Gemini Live WS or OpenAI ephemeral credential)."""
 
-    client_secret: str
+    provider: str
+    client_secret: str | None = None
+    ws_path: str | None = None
     expires_at: int | None = None
     model: str
     timezone: str

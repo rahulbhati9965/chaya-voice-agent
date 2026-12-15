@@ -18,6 +18,10 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+psycopg://applymate:applymate@localhost:5432/applymate"
 
+    voice_provider: str = "gemini"
+    gemini_api_key: str = ""
+    gemini_live_model: str = "gemini-4-live"
+
     openai_api_key: str = ""
     openai_realtime_model: str = "gpt-realtime-2.1-mini"
 

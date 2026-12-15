@@ -7,7 +7,7 @@ ApplyMate is a real-time, multilingual (English, Hindi, Hinglish) voice-first AI
 Job seekers—especially freshers and active applicants—apply across LinkedIn, career pages, referrals, and recruiters, making manual spreadsheet trackers tedious to maintain. ApplyMate replaces manual form entry with an action-oriented voice coordinator that extracts structured data, clarifies missing fields, confirms mutations, and persists verified records.
 
 ## Key Features
-- **Speech-to-Speech Voice Agent:** Real-time WebRTC voice interaction powered by the OpenAI Realtime API and `@openai/agents/realtime`, supporting English, Hindi, and Hinglish with natural interruptions.
+- **Speech-to-Speech Voice Agent:** Real-time audio interaction supporting English, Hindi, and Hinglish with natural interruptions (powered by **Gemini Live API** via authenticated FastAPI WebSocket bridge, or OpenAI Realtime API via WebRTC when configured).
 - **Verified Backend Tools:** Six focused function tools (`search_applications`, `get_application_summary`, `create_application`, `update_application_status`, `create_follow_up`, `list_follow_ups`) backed by FastAPI and PostgreSQL.
 - **Confirmation & Honesty Guarantees:** Summarizes every write operation for user confirmation, uses `Idempotency-Key` headers to prevent duplicate writes, detects duplicate applications, and never claims success when a backend call fails.
 - **Audit Trail & Live Dashboard:** Tracks every status change in `application_events` and syncs the Next.js dashboard, applications table, and follow-up list immediately after voice mutations.
@@ -39,7 +39,7 @@ User ↔ Next.js + WebRTC (@openai/agents/realtime) ↔ OpenAI Realtime API
    ```powershell
    Copy-Item .env.example .env
    ```
-2. Update `.env` with your PostgreSQL `DATABASE_URL`, strong random strings for `APP_SECRET_KEY` and `JWT_SECRET_KEY`, and your `OPENAI_API_KEY` (required when starting live voice sessions; **never** prefix secrets with `NEXT_PUBLIC_`).
+2. Update `.env` with your PostgreSQL `DATABASE_URL`, strong random strings for `APP_SECRET_KEY` and `JWT_SECRET_KEY`, and your `GEMINI_API_KEY` (or `OPENAI_API_KEY` if switching `VOICE_PROVIDER=openai`). **Never** prefix secrets with `NEXT_PUBLIC_`.
 
 ## Database Setup
 Using Docker Compose (PostgreSQL):
@@ -71,9 +71,10 @@ npm run dev
 Open `http://localhost:3000`.
 
 ## Voice Agent Configuration
-- Configure `OPENAI_API_KEY` and `OPENAI_REALTIME_MODEL` (default `gpt-realtime-2.1-mini`) in `.env` (backend only).
-- `POST /api/v1/voice/session` authenticates the user via JWT, injects server-verified date/timezone context, and mints a short-lived ephemeral Realtime client secret (`ek_...`).
-- Prompt definition: `apps/web/src/agent/prompts/applymate.system.md` (runtime builder in `apps/web/src/agent/applymate.agent.ts`).
+- Configure `VOICE_PROVIDER=gemini` with `GEMINI_API_KEY` and `GEMINI_LIVE_MODEL` (default `gemini-4-live`), or `VOICE_PROVIDER=openai` with `OPENAI_API_KEY` and `OPENAI_REALTIME_MODEL` in `.env` (backend only).
+- `POST /api/v1/voice/session` authenticates the user via JWT, injects server-verified date/timezone context, and returns either the authenticated Gemini Live WebSocket path (`/api/v1/voice/ws`) or a short-lived OpenAI ephemeral credential (`ek_...`).
+- Backend voice relay & tool execution: `apps/api/app/services/voice_service.py` and `apps/api/app/services/voice_tools.py`.
+- Prompt definition: `apps/web/src/agent/prompts/applymate.system.md` (and `APPLYMATE_SYSTEM_PROMPT` in `voice_service.py`).
 
 ## Available Agent Tools
 1. `search_applications` (Read)
@@ -96,7 +97,7 @@ Base path: `/api/v1`
 See [docs/testing.md](docs/testing.md).
 
 ## Security Considerations
-- Permanent `OPENAI_API_KEY` never leaves the FastAPI backend.
+- Permanent `GEMINI_API_KEY` and `OPENAI_API_KEY` never leave the FastAPI backend.
 - All user records are isolated by `user_id` derived from the verified JWT, never from LLM arguments.
 - Raw voice audio is not persisted in the database or on disk.
 
